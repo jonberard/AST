@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>About — Austin Sports Therapy</title>
+<meta name="description" content="The story behind Austin Sports Therapy. Eighteen years of sports chiropractic in Austin. Six doctors trained in elite sports-medicine programs."/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/site.css"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="js/ast-ui.jsx"></script>
+<script type="text/babel" src="js/ast-hero.jsx"></script>
+<script type="text/babel" src="js/ast-sections.jsx"></script>
+<script type="text/babel" src="js/ast-templates.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const {
+    TopNav, Footer, MobileBookingPill, TextLink, Eyebrow,
+    InteriorHero, ProseSection, PositioningStatement, PullQuote, CTAStrip, StatStrip,
+  } = window.AST;
+
+  function About() {
+    return (
+      <>
+        <TopNav active="about" transparentStart={false}/>
+
+        <InteriorHero
+          eyebrow="About Austin Sports Therapy"
+          title="Eighteen years of the"
+          emphasis="same Austin athletes."
+          emphasisStyle="italic"
+          subhead="AST opened in Austin in 2007 with one doctor, one treatment room, and a working thesis. Eighteen years and six doctors later, that thesis is still the practice."
+          meta={[
+            { label: "Founded", value: "2007 · Austin, TX" },
+            { label: "Doctors on staff", value: "Six chiropractors" },
+            { label: "Direct cash-pay", value: "No referral, no insurance" },
+          ]}
+        />
+
+        {/* Positioning */}
+        <PositioningStatement
+          eyebrow="The thesis"
+          headline="Athletes need a chiro"
+          emphasis="who understands the sport first."
+          emphasisStyle="italic"
+          body={
+            <>
+              <p className="body-lg" style={{ color: "var(--ink)", marginTop: 0, marginBottom: 20, lineHeight: 1.6 }}>
+                Most chiropractic care is built for the population that walks in for a tune-up and walks out. That model doesn&rsquo;t work for athletes — people who need to be back on the bike, the platform, the start line within a defined window, and who can&rsquo;t afford a generic protocol.
+              </p>
+              <p className="body-lg" style={{ color: "var(--muted)", margin: "0 0 20px", lineHeight: 1.6 }}>
+                AST was built differently. Every doctor on staff trained in an elite sports-medicine program. The first question on every intake is what you&rsquo;re training for. The plan is built backward from your event date.
+              </p>
+              <p className="body-lg" style={{ color: "var(--muted)", margin: 0, lineHeight: 1.6 }}>
+                We&rsquo;re cash-pay because the insurance model can&rsquo;t produce that level of care inside its allowed visit length. You pay one rate; you get the full hour with a doctor.
+              </p>
+            </>
+          }
+        />
+
+        {/* Clinic story */}
+        <ProseSection eyebrow="Clinic story" headline="From one room to six doctors.">
+          <p style={{ marginTop: 0 }}>
+            AST opened in a small north-Austin treatment suite in 2007. The plan was modest: one doctor, one room, the athletes from the local running club.
+          </p>
+          <p>
+            Word traveled. Coaches sent runners. Runners sent triathletes. Triathletes brought their lifting partners. The clinic grew into its current Northland Dr. space, expanding the rehab floor and adding doctors as demand from the Austin athletic community kept compounding.
+          </p>
+          <p>
+            Dr. Jill Thomson moved from California in 2009 and joined the practice, bringing the ART and Cox specialization that&rsquo;s now half of what we do. Drs. Bordunov, Lindenfield, Perez, and Rachal followed over the next decade; the current roster of six is the largest the clinic has run.
+          </p>
+          <p>
+            The clinic has stayed cash-pay since day one. It&rsquo;s the only model that lets a doctor spend a full hour with a patient and treat the actual cause of an injury, not the version that fits inside a 17-minute insurance code.
+          </p>
+        </ProseSection>
+
+        {/* Stat strip — same numbers, dramatic */}
+        <StatStrip/>
+
+        {/* Methodology */}
+        <ProseSection eyebrow="Methodology" headline="How we actually work." bg="paper-warm">
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, fontVariationSettings: '"opsz" 40', letterSpacing: "-0.01em", color: "var(--ink)", margin: "0 0 12px" }}>
+            Diagnose the cause, not the location.
+          </h3>
+          <p style={{ marginTop: 0 }}>
+            Lateral knee pain almost never starts at the IT band. Hip pain is often glute med. Low-back disc problems usually have a hip-mobility contribution. Every visit starts with a full kinetic-chain screen — we look at the joint above and the joint below before we touch the painful one.
+          </p>
+
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, fontVariationSettings: '"opsz" 40', letterSpacing: "-0.01em", color: "var(--ink)", margin: "32px 0 12px" }}>
+            One doctor, one patient, full hour.
+          </h3>
+          <p style={{ marginTop: 0 }}>
+            No assistants doing the work. No double-booked rooms. The doctor who diagnosed the problem is the same doctor who treats it and prescribes the rehab. Continuity is half the cure.
+          </p>
+
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 600, fontVariationSettings: '"opsz" 40', letterSpacing: "-0.01em", color: "var(--ink)", margin: "32px 0 12px" }}>
+            Plan backward from your event.
+          </h3>
+          <p style={{ marginTop: 0 }}>
+            If you&rsquo;ve got a race in three weeks, the treatment plan is different from one with three months. We&rsquo;ll tell you what&rsquo;s realistic, what to deload, and what to leave alone. We&rsquo;ll also tell you when you need an MRI and not us.
+          </p>
+        </ProseSection>
+
+        {/* Hero pull-quote */}
+        <PullQuote
+          quote={<>I&rsquo;ve been to four chiros in town. AST is the only one that treats me like I have a race in two weeks &mdash; because I usually do.</>}
+          attribution="Michael S. · Patient, 10+ years"
+          bg="paper"
+        />
+
+        <CTAStrip/>
+        <Footer/>
+        <MobileBookingPill threshold={400}/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<About/>);
+</script>
+</body>
+</html>

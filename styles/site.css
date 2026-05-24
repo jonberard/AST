@@ -1,0 +1,99 @@
+/* Site-wide styles — shared by all pages. Hover states + responsive. */
+
+html, body { margin: 0; padding: 0; background: var(--paper); }
+
+/* Text-link hover */
+.ast-text-link {
+  transition: color var(--dur) var(--ease), text-decoration-thickness var(--dur) var(--ease);
+}
+.ast-text-link:hover {
+  text-decoration-thickness: 2px !important;
+  color: var(--magenta-deep) !important;
+}
+
+/* Button hovers */
+.ast-button--primary:hover {
+  background: var(--magenta-deep) !important;
+  transform: scale(1.02);
+}
+.ast-button--primary:active { transform: scale(0.98); }
+.ast-button--secondary.ast-button--light:hover {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+}
+.ast-button--secondary.ast-button--dark:hover {
+  background: var(--paper) !important;
+  color: var(--navy-deep) !important;
+}
+
+/* Modality + journal card hovers */
+.ast-modality-card:hover h3,
+.ast-journal-card:hover h3 {
+  color: var(--navy) !important;
+  transition: color var(--dur) var(--ease);
+}
+.ast-modality-card > .ast-photo,
+.ast-journal-card > .ast-photo {
+  transition: transform var(--dur-slow) var(--ease);
+  overflow: hidden;
+}
+.ast-modality-card:hover > .ast-photo,
+.ast-journal-card:hover > .ast-photo {
+  transform: scale(1.02);
+}
+
+/* Body-part service tile hover */
+.ast-service-tile h3 { transition: color var(--dur) var(--ease); }
+.ast-service-tile:hover h3 { color: var(--navy); }
+
+/* Doctor list row */
+.ast-doctor-row { transition: background var(--dur) var(--ease); }
+.ast-doctor-row:hover .ast-doctor-row-name { color: var(--magenta); }
+
+/* Accordion */
+.ast-faq-item summary { list-style: none; cursor: pointer; }
+.ast-faq-item summary::-webkit-details-marker { display: none; }
+.ast-faq-item .ast-faq-plus { transition: transform var(--dur) var(--ease); }
+.ast-faq-item[open] .ast-faq-plus { transform: rotate(45deg); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .ast-nav-desktop { display: none !important; }
+  .ast-nav-mobile-toggle { display: flex !important; }
+  .ast-mobile-pill { display: block !important; }
+  .ast-hero-stats {
+    position: static !important;
+    width: auto !important;
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr) !important;
+    gap: 16px !important;
+    padding-top: 32px !important;
+    border-top: 1px solid var(--navy-soft) !important;
+    margin-top: 32px !important;
+  }
+  .ast-hero-stats .ast-stat-rule { display: none !important; }
+  .ast-editorial-with-media,
+  .ast-editorial-no-media,
+  .ast-doctor-team-grid,
+  .ast-service-grid-header,
+  .ast-section-header-2col { grid-template-columns: 1fr !important; gap: 24px !important; }
+  .ast-service-grid { grid-template-columns: 1fr 1fr !important; }
+  .ast-modality-grid { grid-template-columns: 1fr !important; }
+  .ast-testimonial-grid { grid-template-columns: 1fr !important; }
+  .ast-journal-grid { grid-template-columns: 1fr !important; }
+  .ast-stat-strip-grid { grid-template-columns: 1fr 1fr !important; gap: 24px !important; }
+  .ast-doctor-featured { padding-left: 0 !important; }
+  .ast-footer-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .ast-related-grid { grid-template-columns: 1fr 1fr !important; }
+  .ast-contact-grid { grid-template-columns: 1fr !important; }
+}
+
+@media (max-width: 600px) {
+  .ast-service-grid { grid-template-columns: 1fr !important; }
+  .ast-related-grid { grid-template-columns: 1fr !important; }
+}
+
+@keyframes ast-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

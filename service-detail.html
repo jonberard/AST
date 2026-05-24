@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Low back — Austin Sports Therapy</title>
+<meta name="description" content="Sports chiropractic for low-back pain in Austin. Disc herniation, SI joint, sciatica, facet syndrome. Cox flexion-distraction and functional rehab."/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/site.css"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="js/ast-ui.jsx"></script>
+<script type="text/babel" src="js/ast-hero.jsx"></script>
+<script type="text/babel" src="js/ast-sections.jsx"></script>
+<script type="text/babel" src="js/ast-templates.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const {
+    TopNav, Footer, MobileBookingPill,
+    InteriorHero, ProseSection, ConditionsList, ModalitiesUsedRow,
+    DoctorMiniRow, RelatedBodyParts, CTAStrip,
+    DEFAULT_DOCTORS, DEFAULT_BODY_PARTS,
+  } = window.AST;
+
+  function ServiceDetail() {
+    return (
+      <>
+        <TopNav active="services" transparentStart={false}/>
+
+        <InteriorHero
+          eyebrow="What we treat · 05 · Low back"
+          title="Low back."
+          subhead="The most-treated region in the clinic. Most cases respond inside 4–6 visits when the contributors at the hip and the thoracic spine are addressed alongside the lumbar segment itself."
+          meta={[
+            { label: "Typical course", value: "4–6 visits" },
+            { label: "Same-week booking", value: "Yes — almost always" },
+            { label: "Surgical consult", value: "Sent out when warranted" },
+          ]}
+        />
+
+        {/* Common conditions */}
+        <ConditionsList
+          eyebrow="Common conditions"
+          title="What we treat in this region."
+          columns={2}
+          items={[
+            { name: "Lumbar disc herniation", note: "Bulge, protrusion, or extrusion at L4–L5 or L5–S1. Often with leg referral." },
+            { name: "SI joint dysfunction",   note: "Unilateral pain at the dimple of Venus, worse standing on one leg." },
+            { name: "Facet syndrome",          note: "Pain on extension and rotation. Worse with long standing, better with sitting." },
+            { name: "Sciatica",                note: "Nerve referral down the back of the leg. Distinguish from piriformis or glute med." },
+            { name: "Spondylolisthesis",       note: "Slipped vertebra. Common in gymnasts, divers, lifters with extension demands." },
+            { name: "Lumbar strain",           note: "Acute muscle injury after lifting or rotation. Usually resolves quickly with the right intake." },
+            { name: "Post-surgical rehab",     note: "Microdiscectomy, fusion, laminectomy. We work with your surgeon&rsquo;s timeline." },
+            { name: "Chronic low-back pain",   note: "The kind that&rsquo;s been there a year. Usually a hip-mobility problem in disguise." },
+          ]}
+        />
+
+        {/* Modalities used */}
+        <ModalitiesUsedRow
+          eyebrow="How we treat it"
+          title="Modalities most often used for the low back."
+          items={[
+            { name: "Cox Flexion-Distraction", desc: "Mechanical disc decompression.",         photo: "assets/placeholder-modality.svg" },
+            { name: "ART",                     desc: "Soft-tissue work for the QL, glute med.", photo: "assets/placeholder-modality.svg" },
+            { name: "Dry Needling",            desc: "Trigger-point release for the erectors.", photo: "assets/placeholder-modality.svg" },
+            { name: "Functional Rehab",        desc: "Hip-mobility and core sequencing.",       photo: "assets/placeholder-modality.svg" },
+          ]}
+        />
+
+        {/* Recommended doctors */}
+        <DoctorMiniRow
+          eyebrow="Recommended doctors"
+          title="Who you&rsquo;ll likely see."
+          doctors={DEFAULT_DOCTORS.slice(0, 3)}
+        />
+
+        {/* Related body parts */}
+        <RelatedBodyParts items={[
+          DEFAULT_BODY_PARTS[3], // Mid back
+          DEFAULT_BODY_PARTS[5], // Hips
+          DEFAULT_BODY_PARTS[6], // Knees
+          DEFAULT_BODY_PARTS[0], // Neck
+        ]}/>
+
+        <CTAStrip
+          eyebrow="Same week"
+          headline="Get on the table,"
+          emphasis="not on a waitlist."
+          body="Most low-back appointments book inside the week. No referral. One-on-one with a doctor every visit."
+        />
+
+        <Footer/>
+        <MobileBookingPill threshold={400}/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<ServiceDetail/>);
+</script>
+</body>
+</html>

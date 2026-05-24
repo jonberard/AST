@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Contact — Austin Sports Therapy</title>
+<meta name="description" content="Austin Sports Therapy · 3303 Northland Dr #301, Austin TX 78731. Phone, email, hours, parking. Book direct through Jane."/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/site.css"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="js/ast-ui.jsx"></script>
+<script type="text/babel" src="js/ast-hero.jsx"></script>
+<script type="text/babel" src="js/ast-sections.jsx"></script>
+<script type="text/babel" src="js/ast-templates.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const {
+    TopNav, Footer, MobileBookingPill, Button, BOOKING_URL,
+    InteriorHero, ContactBlock, CTAStrip,
+  } = window.AST;
+
+  function Contact() {
+    return (
+      <>
+        <TopNav active="contact" transparentStart={false}/>
+
+        <InteriorHero
+          eyebrow="Contact"
+          title="3303 Northland Dr."
+          emphasis="Suite 301, Austin."
+          emphasisStyle="italic"
+          subhead="To book, use the Jane portal — it&rsquo;s the fastest path to a doctor. For everything else, the form, phone, and email below all reach the front desk directly."
+          meta={[
+            { label: "Phone", value: "(512) 407·8292" },
+            { label: "Email", value: "astfrontdesk@gmail.com" },
+            { label: "Booking", value: "via Jane portal" },
+          ]}
+        />
+
+        <ContactBlock/>
+
+        <CTAStrip
+          eyebrow="Same week"
+          headline="Skip the form."
+          emphasis="Book directly."
+          body="Most appointments book within the week through Jane. No referral. No insurance call."
+        />
+
+        <Footer/>
+        <MobileBookingPill threshold={400}/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<Contact/>);
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c9bfae"></stop>
+      <stop offset="100%" stop-color="#7a7368"></stop>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#mg)"></rect>
+  <g fill="#0F1729" opacity="0.18">
+    <rect x="120" y="200" width="360" height="14" rx="2"></rect>
+    <rect x="150" y="240" width="300" height="14" rx="2"></rect>
+    <circle cx="300" cy="160" r="22"></circle>
+  </g>
+  <text x="20" y="430" font-family="JetBrains Mono, monospace" font-size="12" fill="#0F1729" opacity="0.5" letter-spacing="3">MODALITY · 4:3</text>
+</svg>

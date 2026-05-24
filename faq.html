@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FAQ — Austin Sports Therapy</title>
+<meta name="description" content="Common questions about booking, insurance, treatment, and what to expect at Austin Sports Therapy."/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/site.css"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="js/ast-ui.jsx"></script>
+<script type="text/babel" src="js/ast-hero.jsx"></script>
+<script type="text/babel" src="js/ast-sections.jsx"></script>
+<script type="text/babel" src="js/ast-templates.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const {
+    TopNav, Footer, MobileBookingPill,
+    InteriorHero, FaqAccordion, CTAStrip,
+  } = window.AST;
+
+  const FAQ_GROUPS = [
+    {
+      title: "Booking",
+      items: [
+        { q: "Do I need a referral?",
+          a: "No. AST is direct cash-pay. You can book yourself through the Jane portal — most appointments are available the same week." },
+        { q: "How quickly can I get in?",
+          a: "Most patients book within 2–5 days. We hold same-day slots for acute injuries; if you're in a flare-up, call (512) 407-8292 and we'll work to fit you in." },
+        { q: "What if I need to reschedule?",
+          a: "No fee with 24+ hours notice. Less than 24 hours, we charge the visit — same as most clinics. The Jane portal handles reschedules directly." },
+        { q: "Can I see a specific doctor?",
+          a: "Yes. The Jane portal lets you pick by doctor. If you're not sure who's the best fit for your problem, book a 30-minute intake and we'll route you internally." },
+      ],
+    },
+    {
+      title: "Insurance & payment",
+      items: [
+        { q: "Do you take insurance?",
+          a: "We do not bill insurance. We're a direct cash-pay practice. We provide a superbill that many PPO plans will reimburse — but we don't navigate the claim for you. Same-day card or HSA card at checkout." },
+        { q: "Why cash-pay?",
+          a: "Insurance reimbursement for chiropractic codes is built around 12-15 minute visits. You can't diagnose and treat a complex sports injury in that window. Cash-pay is what lets the doctor spend a full hour with you and treat the actual cause." },
+        { q: "How much does it cost?",
+          a: "Initial visit (60 min): $185. Follow-up (45 min): $135. Extended-rehab visit (60 min): $165. Family rates available for households." },
+        { q: "Can I use HSA or FSA?",
+          a: "Yes. We accept HSA and FSA cards directly. Sports chiropractic is a qualifying medical expense under both." },
+      ],
+    },
+    {
+      title: "What to expect",
+      items: [
+        { q: "What happens in the first visit?",
+          a: "An hour-long intake. We review your training, your injury history, and your goal. We do a full kinetic-chain screen — joint above, joint below, and the one that hurts. Then we treat. Most patients leave with measurable improvement on day one and a plan for the next 2–4 visits." },
+        { q: "Will it crack?",
+          a: "Sometimes. A specific chiropractic adjustment may or may not produce a cavitation (the audible release). The treatment value isn't in the noise — it's in the restoration of joint motion. Many of our sessions involve no spinal adjustment at all." },
+        { q: "How many visits will I need?",
+          a: "Most acute issues resolve in 3–6 visits. Chronic problems are longer. We'll give you a realistic estimate at the end of your first visit and re-evaluate every four weeks." },
+        { q: "Should I keep training during treatment?",
+          a: "Usually yes, with modifications. The whole point of AST is to keep you training. We'll give you a specific deload, not a 'no running for six weeks'." },
+      ],
+    },
+    {
+      title: "Modalities",
+      items: [
+        { q: "What is ART?",
+          a: "Active Release Technique. Hands-on soft-tissue work that breaks adhesions between muscle layers. Every doctor at AST is certified; three carry full-body certification." },
+        { q: "What is Cox flexion-distraction?",
+          a: "Mechanical disc decompression on a specialized table. The gentlest way out of a low-back disc crisis without surgery. Most patients feel a difference inside two sessions." },
+        { q: "Do you do dry needling?",
+          a: "Yes. Filament needles into the trigger point — fastest route to a stuck muscle when you need to train tomorrow. Not the same as acupuncture." },
+        { q: "What's PiezoWave?",
+          a: "Focused acoustic shockwave. Breaks up calcified tendon tissue at depth where ART alone can't reach. Used most often for chronic Achilles, plantar fascia, and rotator-cuff calcific tendinopathy." },
+      ],
+    },
+  ];
+
+  function FaqPage() {
+    return (
+      <>
+        <TopNav transparentStart={false}/>
+
+        <InteriorHero
+          eyebrow="Frequently asked"
+          title="What people ask"
+          emphasis="before they book."
+          emphasisStyle="italic"
+          subhead="Booking, insurance, what to expect, the modalities we use most. If your question isn&rsquo;t answered here, send us a note and a doctor will reply."
+        />
+
+        <FaqAccordion groups={FAQ_GROUPS}/>
+
+        <CTAStrip/>
+
+        <Footer/>
+        <MobileBookingPill threshold={400}/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<FaqPage/>);
+</script>
+</body>
+</html>

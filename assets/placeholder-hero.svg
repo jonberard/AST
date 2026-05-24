@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a4a"></stop>
+      <stop offset="60%" stop-color="#0F1F5E"></stop>
+      <stop offset="100%" stop-color="#070F2E"></stop>
+    </linearGradient>
+    <radialGradient id="spot" cx="35%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#3a4a78" stop-opacity="0.6"></stop>
+      <stop offset="100%" stop-color="#0F1F5E" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#hg)"></rect>
+  <rect width="1920" height="1080" fill="url(#spot)"></rect>
+  
+  <g opacity="0.18" fill="#FFFFFF">
+    <path d="M820 720 c-30 -10 -50 -40 -50 -80 c0 -50 30 -90 80 -110 c40 -16 80 -10 110 10 l40 -120 c10 -30 30 -50 60 -50 c30 0 50 20 50 50 l-20 200 c0 30 -10 50 -30 70 l-100 100 c-20 20 -50 30 -80 30 z"></path>
+    <circle cx="900" cy="580" r="40"></circle>
+  </g>
+  <text x="80" y="1010" font-family="JetBrains Mono, monospace" font-size="22" fill="#FFFFFF" opacity="0.4" letter-spacing="6">PLACEHOLDER · HERO VIDEO POSTER</text>
+</svg>

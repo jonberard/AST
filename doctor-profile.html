@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Dr. Jill Thomson — Austin Sports Therapy</title>
+<meta name="description" content="Dr. Jill Thomson, DC, CCSP. Diversified adjusting, Cox Technic, ART, HMT. ART specialist for University of Texas women's athletics."/>
+<link rel="stylesheet" href="styles/tokens.css"/>
+<link rel="stylesheet" href="styles/site.css"/>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="js/ast-ui.jsx"></script>
+<script type="text/babel" src="js/ast-hero.jsx"></script>
+<script type="text/babel" src="js/ast-sections.jsx"></script>
+<script type="text/babel" src="js/ast-templates.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+  const {
+    TopNav, Footer, MobileBookingPill, TextLink, Eyebrow, Button, Container,
+    ProseSection, CTAStrip, PullQuote, TestimonialGrid, BOOKING_URL,
+  } = window.AST;
+
+  /* Doctor profile hero — portrait + name + creds + book */
+  function DoctorHero({ name, credential, summary, photo, meta }) {
+    return (
+      <section style={{
+        background: "var(--paper-warm)",
+        paddingTop: 160, paddingBottom: 96,
+        borderBottom: "1px solid var(--divider)",
+      }}>
+        <Container width="content">
+          <div className="ast-editorial-with-media" style={{
+            display: "grid",
+            gridTemplateColumns: "5fr 7fr",
+            gap: 64,
+            alignItems: "start",
+          }}>
+            <div style={{
+              aspectRatio: "4/5",
+              borderRadius: "var(--radius-sm)",
+              background: photo
+                ? `#0F1F5E url('${photo}') center/cover no-repeat`
+                : "linear-gradient(135deg, #2D3E8C, #0F1F5E)",
+              minHeight: 480,
+            }}/>
+            <div>
+              <Eyebrow color="magenta" style={{ marginBottom: 24 }}>{credential}</Eyebrow>
+              <h1 style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(2.5rem, 5.6vw, 4.5rem)",
+                fontWeight: 600,
+                lineHeight: 1.0,
+                letterSpacing: "-0.02em",
+                fontVariationSettings: '"opsz" 40',
+                color: "var(--ink)",
+                margin: 0,
+                textWrap: "balance",
+              }}>{name}</h1>
+              <p className="body-lg" style={{ color: "var(--muted)", maxWidth: 560, marginTop: 28, marginBottom: 32, fontSize: "1.1875rem", lineHeight: 1.55 }}>
+                {summary}
+              </p>
+              <Button href={BOOKING_URL} variant="primary">Book with Dr. Thomson</Button>
+
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, marginTop: 48 }}>
+                {meta.map(m => (
+                  <div key={m.label} style={{ borderTop: "1px solid var(--divider)", paddingTop: 14 }}>
+                    <div className="eyebrow" style={{ color: "var(--muted)" }}>{m.label}</div>
+                    <div style={{ fontFamily: "var(--font-body)", fontWeight: 600, fontSize: 16, color: "var(--ink)", marginTop: 8, lineHeight: 1.4 }}>{m.value}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+    );
+  }
+
+  function DoctorProfile() {
+    return (
+      <>
+        <TopNav active="doctors" transparentStart={false}/>
+
+        <DoctorHero
+          name="Dr. Jill Thomson"
+          credential="Chiropractor · DC · CCSP"
+          summary="Toronto native, two-sport collegiate varsity athlete, and former competitive figure skater. Specializes in diversified adjusting, Cox Technic, Active Release Technique, and HansOn Muscle Therapy. ART specialist for University of Texas women's athletics."
+          photo="assets/placeholder-portrait.svg"
+          meta={[
+            { label: "Joined AST",        value: "Austin since 2009" },
+            { label: "Specializes in",    value: "ART · Cox · HMT" },
+            { label: "Treats",            value: "Skaters, runners, Ironman athletes" },
+            { label: "University role",   value: "ART specialist, UT women's athletics" },
+          ]}
+        />
+
+        {/* Bio */}
+        <ProseSection eyebrow="Bio" headline="From competitive figure skating to chiropractic sports medicine.">
+          <p style={{ marginTop: 0 }}>
+            Dr. Thomson is a native of Toronto, Canada. She earned her Bachelor of Science in Kinesiology at the University of Waterloo, then her Master of Science in Exercise Physiology in Tennessee. Before chiropractic school she worked at Stanford University&rsquo;s School of Medicine, then enrolled at Palmer College of Chiropractic West, graduating magna cum laude in December 2006.
+          </p>
+          <p>
+            She practiced in San Jose, California while completing a post-doctoral degree as a Certified Chiropractic Sports Practitioner. In 2009 she moved to Austin and joined AST. She specializes in diversified adjusting, Cox Technic, Active Release Technique, and HansOn Muscle Therapy.
+          </p>
+          <p>
+            A former competitive figure skater and two-sport college varsity athlete — All-Canadian in both figure skating and rugby — she&rsquo;s treated the San Jose Sharks, Canadian National Figure Skaters, University of Texas athletes, and world-class Ironman athletes. She currently serves as the ART specialist for UT women&rsquo;s athletics.
+          </p>
+          <p>
+            &ldquo;Chiropractic care is unique because it gets to the root of the problem as opposed to chasing symptoms,&rdquo; she explains. &ldquo;I&rsquo;m a firm believer that the entire musculoskeletal system must be addressed in order to restore proper function to the body.&rdquo;
+          </p>
+        </ProseSection>
+
+        {/* Specialties + education side-by-side */}
+        <section style={{ background: "var(--paper-warm)", padding: "var(--section-y) 0" }}>
+          <Container width="content">
+            <div className="ast-editorial-with-media" style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 64,
+            }}>
+              <div>
+                <Eyebrow color="magenta" style={{ marginBottom: 24 }}>Specialties</Eyebrow>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                  {[
+                    "Diversified spinal adjusting",
+                    "Cox Technic (flexion-distraction)",
+                    "Active Release Technique",
+                    "HansOn Muscle Therapy (HMT)",
+                    "Biomechanical and physiological assessment",
+                    "Elite-athlete return-to-sport",
+                  ].map((s, i) => (
+                    <li key={i} style={{
+                      borderTop: i === 0 ? "1px solid var(--ink)" : "1px solid var(--divider)",
+                      borderBottom: i === 5 ? "1px solid var(--ink)" : 0,
+                      padding: "16px 0",
+                      fontFamily: "var(--font-body)", fontSize: 16, fontWeight: 500, color: "var(--ink)",
+                    }}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <Eyebrow color="magenta" style={{ marginBottom: 24 }}>Education &amp; credentials</Eyebrow>
+                <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+                  {[
+                    { year: "BSc",  item: "Kinesiology — University of Waterloo, Ontario" },
+                    { year: "MSc",  item: "Exercise Physiology — Tennessee" },
+                    { year: "—",    item: "School of Medicine — Stanford University" },
+                    { year: "DC",   item: "Palmer College of Chiropractic West — magna cum laude, 2006" },
+                    { year: "CCSP", item: "Certified Chiropractic Sports Practitioner (post-doctoral)" },
+                    { year: "Cert", item: "Active Release Technique · Cox Technic · HMT" },
+                  ].map((s, i) => (
+                    <li key={i} style={{
+                      borderTop: i === 0 ? "1px solid var(--ink)" : "1px solid var(--divider)",
+                      borderBottom: i === 5 ? "1px solid var(--ink)" : 0,
+                      padding: "16px 0",
+                      display: "flex", gap: 24, alignItems: "baseline",
+                    }}>
+                      <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.14em", color: "var(--muted)", minWidth: 48 }}>{s.year}</span>
+                      <span style={{ fontFamily: "var(--font-body)", fontSize: 16, fontWeight: 500, color: "var(--ink)", flex: 1 }}>{s.item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* Pull quote */}
+        <PullQuote
+          quote={<>My family LOVES Jill. She always takes the time to understand the issue and then she&rsquo;s incredibly knowledgeable and intuitive when it comes to all things body-related.</>}
+          attribution="Amanda M. · Patient"
+          bg="paper"
+        />
+
+        {/* Patient testimonials */}
+        <TestimonialGrid
+          eyebrow="From Dr. Thomson&rsquo;s patients"
+          headline="Why athletes keep coming back."
+          emphasis=""
+          items={[
+            { type: "PATIENT", rating: 5, quote: "Dr. Jill is wonderful. I went in with pain running up and down my arm and she knew exactly what to do to fix it. She advised me how to adjust my workouts while I worked through the injury.", name: "Stacey C.", role: "Patient" },
+            { type: "PATIENT", rating: 5, quote: "My family LOVES Jill. She takes the time to understand the issue, then she&rsquo;s incredibly knowledgeable and intuitive — today I brought my 8-year-old for his ankles and we know exactly what&rsquo;s going on.", name: "Amanda M.", role: "Patient · family caseload" },
+            { type: "ATHLETE", rating: 5, quote: "As a competitive skater I&rsquo;ve seen a lot of practitioners. Jill is the one who actually understands the demands of the sport — not just where it hurts, but what&rsquo;s causing it.", name: "Erin V.", role: "Figure skater" },
+          ]}
+        />
+
+        <CTAStrip
+          eyebrow="Same week"
+          headline="Book with"
+          emphasis="Dr. Thomson."
+          body="Same-week availability most weeks. Direct cash-pay — no referral, no insurance call."
+        />
+
+        <Footer/>
+        <MobileBookingPill threshold={400}/>
+      </>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<DoctorProfile/>);
+</script>
+</body>
+</html>
